@@ -18,8 +18,6 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="Jan Suraksha API")
-print("CHECK length:", len(os.getenv("ADMIN_KEY", "")))
-print("CHECK names:", [k for k in os.environ if "ADMIN" in k.upper() or "SITE" in k.upper()])
 app.add_middleware(CORSMiddleware,
                                       allow_origins=["http://localhost:3000", "https://vivekkkumar4873.github.io"],
                    allow_methods=["GET", "POST", "PATCH"],
