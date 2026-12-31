@@ -1,4 +1,4 @@
-# Jan Suraksha
+# JAN NAYVIKO
 
 A public safety information web app. It is **not a government app** and does not issue
 warnings. In an emergency in India, call 112.
@@ -10,8 +10,8 @@ warnings. In an emergency in India, call 112.
 - Sahayak, a simple helper with fixed safety tips (not AI)
 
 ## Status
-Prototype. Report submission and admin review were tested on a local computer.
-The API is not hosted yet, so alerts and reports do not work on the public website.
+Prototype. The website is on GitHub Pages and the API is on Render.
+Reports may be erased when the free server restarts.
 Offline access, SMS, voice calls, Bhojpuri and Maithili are planned, not built.
 
 ## Built with
