@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(title="Jan Suraksha API")
 app.add_middleware(CORSMiddleware,
-                   allow_origins=[os.getenv("SITE_URL", "http://localhost:3000")],
+                                      allow_origins=["http://localhost:3000", "https://vivekkkumar4873.github.io"],
                    allow_methods=["GET", "POST", "PATCH"],
                    allow_headers=["Content-Type", "x-admin-key"])
 FEED = "https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml"
