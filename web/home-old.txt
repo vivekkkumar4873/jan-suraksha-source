@@ -1,0 +1,111 @@
+﻿"use client";
+
+import { useEffect, useState } from "react";
+
+const API = "http://127.0.0.1:8000";
+
+type Alert = {
+  id: string; title: string; english: string; area: string; event: string;
+  sender: string; severity: string; expires: string;
+};
+type Data = {
+  status: "live" | "cached"; fetched_at: string;
+  unchecked: number; items: Alert[];
+};
+
+export default function Home() {
+  const [data, setData] = useState<Data | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [word, setWord] = useState("");
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const r = await fetch(`${API}/v1/active`);
+        if (!r.ok) throw new Error();
+        setData(await r.json());
+        setFailed(false);
+      } catch {
+        setData(null);
+        setFailed(true);
+      }
+    }
+    load();
+    const timer = setInterval(load, 300000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const clean = (t: string) => t.normalize("NFC").toLowerCase();
+  const shown = (data?.items ?? []).filter(
+    (a) =>
+      new Date(a.expires).getTime() > Date.now() &&
+      clean(`${a.title} ${a.english} ${a.area} ${a.event}`).includes(clean(word.trim()))
+  );
+
+  return (
+    <main className="min-h-screen bg-[#F6FAFD] text-[#243447]">
+      <header className="bg-white border-b border-[#E4EBF2] p-4 text-2xl font-bold text-[#1769AA]">
+        Jan Suraksha
+      <a href="/guides" className="block mt-2 text-base underline">Safety Guides</a><a href="/sahayak" className="block mt-2 text-base underline">Ask Sahayak</a></header>
+
+      <div className="mx-auto max-w-3xl p-4 space-y-6">
+        <section className="rounded-2xl bg-[#DCEEFF] p-6">
+          <h1 className="text-3xl font-bold">
+            Your Safety. Your Community. Our Shared Responsibility.
+          </h1>
+          <p className="mt-3 text-lg">
+            Understand local safety information and help your community stay prepared.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href="/report" className="rounded-xl bg-[#1769AA] px-4 py-3 text-white">Report a hazard</a> <a href="#alerts" className="rounded-xl bg-[#1769AA] px-4 py-3 text-white">
+              Check safety alerts
+            </a>
+            <a href="https://ndma.gov.in" target="_blank" rel="noreferrer"
+              className="rounded-xl bg-[#23865B] px-4 py-3 text-white">
+              Official safety guidance (NDMA)
+            </a>
+          </div>
+        </section>
+
+        <section id="alerts" className="space-y-3">
+          <h2 className="text-2xl font-bold">Safety alerts</h2>
+          <label className="block">
+            Search by district or hazard
+            <input value={word} onChange={(e) => setWord(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-[#E4EBF2] bg-white p-3" />
+          </label>
+
+          {failed && (
+            <p className="rounded-xl border-2 border-[#D94343] bg-white p-4">
+              Live information is currently unavailable. Please consult official emergency sources.
+            </p>
+          )}
+          {!failed && !data && <p>Loading alerts…</p>}
+
+          {data && (
+            <>
+              <p className="text-[#64748B]">
+                {data.status === "cached" ? "SAVED COPY" : "Live feed"} from NDMA SACHET,
+                fetched {new Date(data.fetched_at).toLocaleString()}. {data.unchecked} could
+                not be checked.
+              </p>
+              {shown.length === 0 && <p>No matching alerts. This does NOT mean you are safe.</p>}
+              {shown.map((a) => (
+                <article key={a.id}
+                  className="rounded-2xl border-l-8 border-[#F3A712] bg-white p-4 shadow-sm">
+                  <p className="text-lg">{a.title}</p>
+                  <p className="mt-2 text-sm text-[#64748B]">
+                    {a.sender} | {a.severity} | valid until {new Date(a.expires).toLocaleString()}
+                  </p>
+                </article>
+              ))}
+            </>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}
+
+
+
