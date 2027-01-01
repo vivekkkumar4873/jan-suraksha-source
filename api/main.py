@@ -384,5 +384,6 @@ async def protect(request, call_next):
         HITS["admin:" + ip].append(time.monotonic())
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
-  from push import setup
+
+from push import setup
 setup(app, active, clean)
