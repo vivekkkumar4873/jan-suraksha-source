@@ -1,5 +1,7 @@
 # JAN NAYVIKO
 
+Live website: https://vivekkkumar4873.github.io/jan-suraksha/
+
 A public safety information web app. It is **not a government app** and does not issue
 warnings. In an emergency in India, call 112.
 
