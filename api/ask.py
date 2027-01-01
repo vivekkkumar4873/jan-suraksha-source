@@ -1,0 +1,52 @@
+"""Live AI answers for Sahayak. Needs GEMINI_API_KEY in Render."""
+import os
+import time
+
+import httpx
+from fastapi import HTTPException
+from pydantic import BaseModel, Field
+
+RULES = """You are Sahayak, a disaster safety helper in an app for people in India.
+Answer only about natural disasters, accidents, preparedness and basic first aid. Politely refuse other topics.
+Use very simple words. Give: what to do now, what not to do, and when to get help. At most 200 words, no tables.
+If life may be in danger, start by saying: call 112.
+You cannot see live events. Never invent alerts, predictions or phone numbers other than 112, 101 and 108.
+For current warnings, point to the My Alerts page or sachet.ndma.gov.in. Never say help has been sent.
+If unsure, say so."""
+
+HITS = []
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=3, max_length=300)
+    language: str = "en"
+
+
+def setup(app):
+    @app.post("/v1/ask")
+    def ask(q: Question):
+        key = os.getenv("GEMINI_API_KEY", "").strip()
+        if not key:
+            raise HTTPException(503, "AI is not set up.")
+        now = time.monotonic()
+        HITS[:] = [t for t in HITS if now - t < 60]
+        if len(HITS) >= 10:
+            raise HTTPException(429, "Busy. Try again in a minute.")
+        HITS.append(now)
+        model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        language = "Hindi" if q.language == "hi" else "English"
+        try:
+            r = httpx.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                headers={"x-goog-api-key": key}, timeout=40,
+                json={"systemInstruction": {"parts": [{"text": f"{RULES}\nReply in {language}."}]},
+                      "contents": [{"role": "user", "parts": [{"text": q.question}]}]})
+            r.raise_for_status()
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            text = "".join(p.get("text", "") for p in parts).strip()
+            if not text:
+                raise ValueError("empty")
+        except Exception as error:
+            print("AI problem:", type(error).__name__, getattr(getattr(error, "response", None), "status_code", ""))
+            raise HTTPException(502, "AI answer is unavailable.")
+        return {"answer": text.replace("**", "")}
