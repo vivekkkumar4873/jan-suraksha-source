@@ -1,0 +1,10 @@
+name: Check 
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -X POST --max-time 120 --retry 3 --retry-all-errors --retry-delay 30 https://jan-suraksha-source.onrender.com/v1/push/check
