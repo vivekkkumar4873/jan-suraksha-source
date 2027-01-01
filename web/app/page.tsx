@@ -71,7 +71,7 @@ export default function Home() {
     <main className="min-h-screen bg-[#F6FAFD] text-[#243447]">
       <header className="border-b border-[#E4EBF2] bg-white">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between p-4">
-          <span className="text-2xl font-bold text-[#1769AA]">Jan Suraksha</span>
+          <span className="text-2xl font-bold text-[#1769AA]"><img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/logo.svg`} alt="" width={40} height={40} className="mr-2 inline-block" />JAN NAYVIKO</span>
           <button onClick={() => setMenu(!menu)} aria-expanded={menu}
             className="rounded-lg border border-[#E4EBF2] px-3 py-2 sm:hidden">
             Menu
@@ -142,7 +142,7 @@ export default function Home() {
           )}
         </section>
         <footer className="text-sm text-[#64748B]">
-          Jan Suraksha is not a government app. Alerts come from{" "}
+          JAN NAYVIKO is not a government app. Alerts come from{" "}
           <a href="https://sachet.ndma.gov.in" className="underline">NDMA SACHET</a>.
         </footer>
       </div>

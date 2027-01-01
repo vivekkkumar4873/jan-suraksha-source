@@ -39,7 +39,7 @@ export default function SahayakPage() {
     <main className="min-h-screen bg-[#F6FAFD] p-4 text-[#243447]">
       <form onSubmit={ask} className="mx-auto max-w-xl space-y-4">
         <Link href="/" className="text-[#1769AA] underline">Back to home</Link>
-        <h1 className="text-3xl font-bold">Jan Suraksha Sahayak</h1>
+        <h1 className="text-3xl font-bold">JAN NAYVIKO Sahayak</h1>
         <p>Automatic helper with fixed safety tips. It does not check live alerts or contact emergency services.</p>
         <input value={question} onChange={(e) => setQuestion(e.target.value)} required
           aria-label="Your question" placeholder="What to do in a flood? / बाढ़ में क्या करें?"

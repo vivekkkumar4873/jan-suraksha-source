@@ -116,7 +116,7 @@ export default function GuidesPage() {
             <ul className="mt-3 list-disc space-y-2 pl-5 text-lg">
               {g.points.map((p) => <li key={p}>{p}</li>)}
             </ul>
-            {g.extra && <p className="mt-3 font-bold">{hi ? "जन सुरक्षा की अतिरिक्त सलाह: " : "Extra Jan Suraksha tip: "}{g.extra}</p>}
+            {g.extra && <p className="mt-3 font-bold">{hi ? "JAN NAYVIKO की अतिरिक्त सलाह: " : "Extra JAN NAYVIKO tip: "}{g.extra}</p>}
             <a href={g.source} target="_blank" rel="noreferrer"
               className="mt-3 block text-[#1769AA] underline">
               {hi ? "स्रोत पढ़ें (IMD वेबसाइट, अंग्रेज़ी)" : "Read the source (IMD website)"}
