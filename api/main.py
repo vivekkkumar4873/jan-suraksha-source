@@ -387,3 +387,6 @@ async def protect(request, call_next):
 
 from push import setup
 setup(app, active, clean)
+
+from ask import setup as setup_ask
+setup_ask(app)
