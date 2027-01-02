@@ -390,3 +390,6 @@ setup(app, active, clean)
 
 from ask import setup as setup_ask
 setup_ask(app)
+
+from speak import setup as setup_speak
+setup_speak(app)
